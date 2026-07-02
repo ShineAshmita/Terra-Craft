@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terra & Craft — Handmade, Honestly Made</title>
+<meta name="description" content="A marketplace for handmade ceramics, woven textiles, and forged goods — each piece tagged with its maker's mark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#/" class="wordmark" data-nav>
+        <span class="wordmark-main">Terra&nbsp;&amp;&nbsp;Craft</span>
+        <span class="wordmark-tag">EST. WORKSHOP NO. 04</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#/shop" data-nav>Shop</a>
+        <a href="#/shop?category=ceramics" data-nav>Ceramics</a>
+        <a href="#/shop?category=textiles" data-nav>Textiles</a>
+        <a href="#/shop?category=metal" data-nav>Forged Metal</a>
+        <a href="#/about" data-nav>The Workshop</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" aria-label="Search catalog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="21" y1="21" x2="16.2" y2="16.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+        <a href="#/cart" class="icon-btn cart-btn" data-nav aria-label="View cart">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="21" r="1.4" fill="currentColor"/><circle cx="17.5" cy="21" r="1.4" fill="currentColor"/></svg>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="search-panel" id="search-panel" hidden>
+      <div class="search-panel-inner">
+        <input type="search" id="search-input" placeholder="Search by maker, material, or form…" autocomplete="off">
+        <span class="search-hint">Press Esc to close</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ ROUTE OUTLET ============ -->
+  <main id="app" class="app-outlet" aria-live="polite"></main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <span class="wordmark-main small">Terra&nbsp;&amp;&nbsp;Craft</span>
+        <p>A quiet marketplace for objects with a maker's fingerprint still on them.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Catalog</h4>
+        <a href="#/shop?category=ceramics" data-nav>Ceramics</a>
+        <a href="#/shop?category=textiles" data-nav>Textiles</a>
+        <a href="#/shop?category=metal" data-nav>Forged Metal</a>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <a href="#/about" data-nav>The Workshop</a>
+        <a href="#/shop" data-nav>Full Catalog</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <span>© 2026 Terra &amp; Craft Workshop. Built as a CodeAlpha capstone project.</span>
+    </div>
+  </footer>
+
+  <!-- Toast for cart feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ TEMPLATES (cloned by the router) ============ -->
+
+  <template id="tpl-home">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Workshop No. 04 — Handmade Goods</p>
+        <h1 class="hero-title">Every piece still carries<br>the maker's <em>fingerprint</em>.</h1>
+        <p class="hero-sub">Thrown, woven, and forged in small batches by independent makers. No two pieces — and no two kiln tags — are identical.</p>
+        <div class="hero-actions">
+          <a href="#/shop" class="btn btn-primary" data-nav>Browse the Catalog</a>
+          <a href="#/about" class="btn btn-ghost" data-nav>Meet the Workshop</a>
+        </div>
+      </div>
+      <div class="hero-tag" aria-hidden="true">
+        <span class="hero-tag-sku">SKU · TC–0041</span>
+        <span class="hero-tag-line"></span>
+        <span class="hero-tag-note">fired stoneware, ash glaze</span>
+      </div>
+    </section>
+
+    <section class="section categories-strip">
+      <div class="section-inner">
+        <a href="#/shop?category=ceramics" class="cat-card" data-nav>
+          <span class="cat-index">01</span>
+          <span class="cat-name">Ceramics</span>
+          <span class="cat-desc">Thrown &amp; hand-built stoneware</span>
+        </a>
+        <a href="#/shop?category=textiles" class="cat-card" data-nav>
+          <span class="cat-index">02</span>
+          <span class="cat-name">Textiles</span>
+          <span class="cat-desc">Loom-woven wool &amp; linen</span>
+        </a>
+        <a href="#/shop?category=metal" class="cat-card" data-nav>
+          <span class="cat-index">03</span>
+          <span class="cat-name">Forged Metal</span>
+          <span class="cat-desc">Hand-hammered iron &amp; brass</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section featured-section">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>Recently Fired</h2>
+          <a href="#/shop" class="section-link" data-nav>View full catalog →</a>
+        </div>
+        <div class="product-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section class="section manifesto">
+      <div class="section-inner manifesto-inner">
+        <p class="manifesto-mark">§</p>
+        <p class="manifesto-text">We don't sell objects. We sell the hours it took to make them — the wobble in a hand-thrown bowl, the slubbed thread in a linen weave, the hammer-mark left on purpose. If it looks perfect, we probably didn't make it.</p>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-shop">
+    <section class="shop-header">
+      <div class="section-inner">
+        <p class="eyebrow" id="shop-eyebrow">Full Catalog</p>
+        <h1 id="shop-title">The Catalog</h1>
+      </div>
+    </section>
+
+    <section class="section shop-body">
+      <div class="section-inner shop-layout">
+        <aside class="filters" aria-label="Filter products">
+          <h3>Material</h3>
+          <div class="filter-group" id="filter-category" role="group"></div>
+
+          <h3>Sort</h3>
+          <select id="sort-select" class="sort-select">
+            <option value="default">Recommended</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+
+          <div class="filter-count" id="filter-count"></div>
+        </aside>
+
+        <div class="shop-results">
+          <div class="product-grid" id="shop-grid"></div>
+          <p class="empty-state" id="shop-empty" hidden>No pieces match that filter — the kiln's still warming up. <a href="#/shop" data-nav>Clear filters</a></p>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-product">
+    <section class="product-detail section">
+      <div class="section-inner">
+        <a href="#/shop" class="back-link" data-nav>← Back to catalog</a>
+        <div class="product-detail-grid" id="product-detail-root"></div>
+      </div>
+    </section>
+    <section class="section related-section">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>You Might Also Like</h2>
+        </div>
+        <div class="product-grid" id="related-grid"></div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-cart">
+    <section class="section cart-section">
+      <div class="section-inner">
+        <p class="eyebrow">Your Selection</p>
+        <h1>Cart</h1>
+        <div id="cart-root"></div>
+      </div>
+    </section>
+  </template>
+
+  <template id="tpl-about">
+    <section class="about-hero">
+      <div class="section-inner">
+        <p class="eyebrow">Workshop No. 04</p>
+        <h1>Made slowly, on purpose.</h1>
+        <p class="hero-sub">Terra &amp; Craft began as three makers sharing one kiln, one loom, and one forge behind a hardware store. It's grown, but the rule hasn't changed: every piece is made by a named person, in a batch small enough to remember.</p>
+      </div>
+    </section>
+    <section class="section about-makers">
+      <div class="section-inner">
+        <div class="section-head"><h2>The Makers</h2></div>
+        <div class="makers-grid">
+          <article class="maker-card">
+            <span class="maker-index">Ceramics</span>
+            <h3>Odalys Ferreira</h3>
+            <p>Wood-fires every stoneware piece over three days, watching ash fall into the glaze by accident and by design.</p>
+          </article>
+          <article class="maker-card">
+            <span class="maker-index">Textiles</span>
+            <h3>Junho Park</h3>
+            <p>Weaves on a century-old floor loom, sourcing undyed wool from three farms within a day's drive of the studio.</p>
+          </article>
+          <article class="maker-card">
+            <span class="maker-index">Forged Metal</span>
+            <h3>Bea Ostrowski</h3>
+            <p>Trained as a blacksmith restoring ironwork on old barns, now hammers new hardware with the same patient hand.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
